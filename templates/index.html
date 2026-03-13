@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Plant Disease Detection</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container py-5">
+  <h1 class="text-center mb-4">Plant Disease Detection</h1>
+  <div class="card p-4 mx-auto" style="max-width:700px;">
+    <form method="POST" enctype="multipart/form-data" class="text-center">
+      <!-- Upload local file -->
+      <input class="form-control" type="file" name="file" accept="image/*">
+      
+      <!-- Or enter image URL -->
+      <input class="form-control mt-2" type="text" name="url" placeholder="Or enter image URL">
+      
+      <button class="btn btn-success mt-3" type="submit">Upload & Predict</button>
+    </form>
+
+    {% if result %}
+    <hr>
+    <div class="row">
+      <div class="col-md-6 text-center">
+        <h5>Prediction</h5>
+        <p class="fs-5"><strong>{{ result.label }}</strong></p>
+        <p>Confidence: <strong>{{ result.confidence }}%</strong></p>
+      </div>
+      <div class="col-md-6 text-center">
+        {% if filename %}
+        <h5>Uploaded Image</h5>
+        <img src="{{ url_for('static', filename='uploads/' + filename) }}" class="img-fluid" style="max-height:300px;">
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+  <p class="mt-4 text-center text-muted">History saved to <code>history.csv</code></p>
+</div>
+</body>
+</html>
